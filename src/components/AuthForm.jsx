@@ -1,3 +1,4 @@
+import FormField from './FormField';
 import OtpVerification from './OtpVerification';
 
 export default function AuthForm({
@@ -16,19 +17,17 @@ export default function AuthForm({
   return (
     <form className="auth-form" onSubmit={onSubmit}>
       {isSignup && (
-        <div className="field">
-          <label htmlFor="fullName">Full name</label>
-          <input
-            id="fullName"
-            name="fullName"
-            type="text"
-            autoComplete="name"
-            placeholder="Enter your full name"
-            value={formData.fullName}
-            onChange={onChange}
-            required
-          />
-        </div>
+        <FormField
+          id="fullName"
+          name="fullName"
+          label="Full name"
+          type="text"
+          autoComplete="name"
+          placeholder="Enter your full name"
+          value={formData.fullName}
+          onChange={onChange}
+          required
+        />
       )}
 
       <div className="field">
@@ -62,51 +61,45 @@ export default function AuthForm({
       </div>
 
       {isSignup && (
-        <div className="field">
-          <label htmlFor="phone">Phone number</label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            placeholder="Enter your phone number"
-            value={formData.phone}
-            onChange={onChange}
-            required
-          />
-        </div>
+        <FormField
+          id="phone"
+          name="phone"
+          label="Phone number"
+          type="tel"
+          autoComplete="tel"
+          placeholder="Enter your phone number"
+          value={formData.phone}
+          onChange={onChange}
+          required
+        />
       )}
 
-      <div className="field">
-        <label htmlFor="password">Password</label>
-        <input
-          id="password"
-          name="password"
+      <FormField
+        id="password"
+        name="password"
+        label="Password"
+        type="password"
+        autoComplete={isSignup ? 'new-password' : 'current-password'}
+        placeholder="Enter your password"
+        value={formData.password}
+        onChange={onChange}
+        minLength="6"
+        required
+      />
+
+      {isSignup && (
+        <FormField
+          id="confirmPassword"
+          name="confirmPassword"
+          label="Confirm password"
           type="password"
-          autoComplete={isSignup ? 'new-password' : 'current-password'}
-          placeholder="Enter your password"
-          value={formData.password}
+          autoComplete="new-password"
+          placeholder="Re-enter your password"
+          value={formData.confirmPassword}
           onChange={onChange}
           minLength="6"
           required
         />
-      </div>
-
-      {isSignup && (
-        <div className="field">
-          <label htmlFor="confirmPassword">Confirm password</label>
-          <input
-            id="confirmPassword"
-            name="confirmPassword"
-            type="password"
-            autoComplete="new-password"
-            placeholder="Re-enter your password"
-            value={formData.confirmPassword}
-            onChange={onChange}
-            minLength="6"
-            required
-          />
-        </div>
       )}
 
       {!isSignup ? (

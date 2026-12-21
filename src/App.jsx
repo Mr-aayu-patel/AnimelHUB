@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import './App.css';
-import BrandLogo from './components/BrandLogo';
-import GoogleIcon from './components/GoogleIcon';
-import HeroPanel from './components/HeroPanel';
-import AuthForm from './components/AuthForm';
+import AuthPage from './components/AuthPage';
+import { AnimalHubApp } from './components/marketplace';
 
 const initialForm = {
   fullName: '',
@@ -16,6 +14,7 @@ const initialForm = {
 };
 
 export default function AnimalHubAuth() {
+  const [view, setView] = useState('marketplace');
   const [activeTab, setActiveTab] = useState('login');
   const [formData, setFormData] = useState(initialForm);
   const [message, setMessage] = useState('');
@@ -93,73 +92,56 @@ export default function AnimalHubAuth() {
       : 'Your details are ready. Connect your login API to continue.');
   };
 
-  return (
-    <main className="auth-page">
-      <HeroPanel />
+  const openAuthView = () => {
+    setView('auth');
+    window.scrollTo({ top: 0 });
+  };
 
-      <section className="form-panel">
-        <div className="form-card">
-          <div className="mobile-brand"><BrandLogo /></div>
-          <div className="form-heading">
-            <span className="form-kicker">{isSignup ? 'GET STARTED' : 'YOUR ACCOUNT'}</span>
-            <h2>{isSignup ? 'Create your account' : 'Welcome back'}</h2>
-            <p>{isSignup
-              ? 'Join Animal-Hub to buy, sell, and care for animals.'
-              : 'Log in to continue to your Animal-Hub account.'}</p>
-          </div>
+  const closeAuthView = () => {
+    setView('marketplace');
+    window.scrollTo({ top: 0 });
+  };
 
-          <div className="tab-group" role="tablist" aria-label="Authentication mode">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={!isSignup}
-              className={`tab-button ${!isSignup ? 'tab-button--active' : ''}`}
-              onClick={() => switchTab('login')}
-            >
-              Log in
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={isSignup}
-              className={`tab-button ${isSignup ? 'tab-button--active' : ''}`}
-              onClick={() => switchTab('signup')}
-            >
-              Create account
-            </button>
-          </div>
-
-          <AuthForm
-            isSignup={isSignup}
-            formData={formData}
-            otp={otp}
-            otpSent={otpSent}
-            emailVerified={emailVerified}
-            message={message}
-            onChange={handleChange}
-            onSendOtp={handleSendOtp}
-            onOtpChange={handleOtpChange}
-            onVerifyOtp={handleVerifyOtp}
-            onSubmit={handleSubmit}
-          />
-
-          <div className="divider"><span>Or continue with</span></div>
+  if (view === 'auth') {
+    return (
+      <>
+        <div className="ah-auth-return-bar">
+          <span>Animal-Hub Account</span>
           <button
-            className="google-button"
             type="button"
-            onClick={() => console.log('Connect Google OAuth here')}
+            className="ah-auth-return-btn"
+            onClick={closeAuthView}
           >
-            <GoogleIcon /> Continue with Google
+            ← Back to marketplace
           </button>
-          <p className="switch-prompt">
-            {isSignup ? 'Already have an account?' : "Don't have an account?"}{' '}
-            <button type="button" onClick={() => switchTab(isSignup ? 'login' : 'signup')}>
-              {isSignup ? 'Log in' : 'Sign up'}
-            </button>
-          </p>
-          <p className="copyright">© {new Date().getFullYear()} Animal-Hub. All rights reserved.</p>
         </div>
-      </section>
-    </main>
+        <AuthPage
+          isSignup={isSignup}
+          formData={formData}
+          otp={otp}
+          otpSent={otpSent}
+          emailVerified={emailVerified}
+          message={message}
+          onSwitchTab={switchTab}
+          onChange={handleChange}
+          onSendOtp={handleSendOtp}
+          onOtpChange={handleOtpChange}
+          onVerifyOtp={handleVerifyOtp}
+          onSubmit={handleSubmit}
+          onGoogleClick={() => console.log('Connect Google OAuth here')}
+        />
+      </>
+    );
+  }
+
+  return (
+    <AnimalHubApp
+      userProfile={{
+        name: formData.fullName || 'Animal-Hub Member',
+        location: 'Nashik, MH',
+        storeName: 'Patel Dairy Farm',
+      }}
+      onOpenAuth={openAuthView}
+    />
   );
 }
