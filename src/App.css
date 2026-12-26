@@ -131,6 +131,8 @@ button { cursor: pointer; }
 .submit-button:hover { background: var(--green-dark); transform: translateY(-1px); }
 .submit-button span { font-size: 17px; }
 .form-message { margin: 0; color: #a04a24; font-size: 11px; line-height: 1.5; }
+.form-message--success { color: #17643d; font-weight: 600; }
+.submit-button:disabled, .otp-action-button:disabled { opacity: .68; cursor: not-allowed; transform: none; }
 .divider { display: flex; align-items: center; gap: 12px; margin: 22px 0 17px; color: #9aa49d; font-size: 10px; }
 .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #e7ece8; }
 .google-button {
@@ -140,9 +142,56 @@ button { cursor: pointer; }
 }
 .google-button:hover { border-color: #c5d4c9; background: #f9fbf9; }
 .google-icon { width: 17px; height: 17px; }
+.google-gsi-slot { display: flex; width: 100%; justify-content: center; min-height: 44px; }
 .switch-prompt { margin: 22px 0 0; text-align: center; color: #78837b; font-size: 11px; }
 .switch-prompt button { padding: 0; border: 0; background: none; color: var(--green); font-size: inherit; font-weight: 700; }
 .copyright { margin: 32px 0 0; text-align: center; color: #a1aaa4; font-size: 9px; }
+
+.ah-boot-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #f7faf5;
+}
+.ah-boot-card {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border: 1px solid #e1e8e0;
+  border-radius: 20px;
+  padding: 32px 26px;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(20, 41, 26, 0.08);
+}
+.ah-boot-mark {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  background: #dbf2e0;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+.ah-boot-card h1 {
+  margin: 0 0 8px;
+  color: #1f7333;
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+.ah-boot-card p {
+  margin: 0;
+  color: #616b63;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.ah-boot-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
 
 @media (max-width: 1050px) {
   .hero-panel { width: 42%; padding: 38px 34px 28px; }

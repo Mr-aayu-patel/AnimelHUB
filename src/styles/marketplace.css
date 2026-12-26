@@ -1110,6 +1110,617 @@ button.ah-list-row:hover {
   margin: 2px 0;
 }
 
+/* MongoDB images & uploads */
+.ah-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
+}
+
+.ah-listing-card__thumb {
+  overflow: hidden;
+}
+
+.ah-detail-hero__photo {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+
+.ah-gallery-strip {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ah-gallery-thumb {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ah-surface);
+}
+
+.ah-gallery-thumb--active {
+  border-color: var(--ah-green);
+}
+
+.ah-gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ah-file-input {
+  padding: 8px;
+  font-size: 12px;
+}
+
+.ah-upload-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.ah-upload-item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ah-thumb-bg);
+}
+
+.ah-upload-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ah-upload-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 41, 26, 0.78);
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.ah-avatar-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ah-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ah-status-banner {
+  background: var(--ah-danger-bg);
+  color: var(--ah-danger);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ah-status-banner button {
+  border: 1px solid rgba(180, 60, 47, 0.35);
+  background: #ffffff;
+  color: var(--ah-danger);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Header inner & responsive helper defaults (mobile-first) */
+.ah-header {
+  padding: 0;
+}
+
+.ah-header__inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 20px;
+}
+
+.ah-header__left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ah-desktop-nav,
+.ah-desktop-inline,
+.ah-desktop-sell-btn,
+.ah-desktop-mode-btn,
+.ah-desktop-account-btn,
+.ah-hero__art {
+  display: none;
+}
+
+.ah-hero-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ah-category-dir-grid,
+.ah-search-layout,
+.ah-detail-layout,
+.ah-detail-sidebar,
+.ah-messages-layout,
+.ah-checkout-layout,
+.ah-checkout-main,
+.ah-profile-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Tablet layout (640px – 899px) */
+@media (min-width: 640px) {
+  .ah-viewport {
+    padding: 20px;
+  }
+
+  .ah-shell {
+    max-width: 760px;
+  }
+
+  .ah-listings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .ah-bottom-nav-wrap {
+    width: min(calc(100% - 40px), 540px);
+  }
+}
+
+/* Desktop web app layout (≥ 900px) — full-width marketplace, top nav, multi-column grids */
+@media (min-width: 900px) {
+  .ah-viewport {
+    padding: 0;
+    background: var(--ah-bg);
+    display: block;
+  }
+
+  .ah-shell {
+    max-width: none;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    background: var(--ah-bg);
+  }
+
+  .ah-mobile-only,
+  .ah-bottom-nav-wrap {
+    display: none !important;
+  }
+
+  .ah-desktop-inline {
+    display: inline-flex;
+  }
+
+  .ah-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--ah-border);
+  }
+
+  .ah-header__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 14px 32px;
+    gap: 20px;
+  }
+
+  .ah-header__left {
+    flex: 0 0 auto;
+  }
+
+  .ah-header__brand {
+    gap: 10px;
+  }
+
+  .ah-header__paw {
+    font-size: 26px;
+  }
+
+  .ah-header__title {
+    font-size: 22px;
+  }
+
+  .ah-desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: auto;
+  }
+
+  .ah-desktop-nav__link {
+    border: 0;
+    background: transparent;
+    color: var(--ah-body);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 10px;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .ah-desktop-nav__link:hover {
+    background: var(--ah-bg);
+    color: var(--ah-green);
+  }
+
+  .ah-desktop-nav__link--active {
+    background: var(--ah-green-soft);
+    color: var(--ah-green);
+  }
+
+  .ah-header__actions {
+    gap: 8px;
+  }
+
+  .ah-desktop-sell-btn,
+  .ah-desktop-mode-btn,
+  .ah-desktop-account-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .ah-desktop-sell-btn {
+    border: 0;
+    background: var(--ah-green);
+    color: #ffffff;
+  }
+
+  .ah-desktop-sell-btn:hover {
+    background: var(--ah-green-dark);
+  }
+
+  .ah-desktop-mode-btn {
+    border: 1px solid var(--ah-border);
+    background: var(--ah-surface);
+    color: var(--ah-ink);
+  }
+
+  .ah-desktop-mode-btn:hover {
+    border-color: var(--ah-green);
+    color: var(--ah-green);
+  }
+
+  .ah-desktop-account-btn {
+    border: 1px solid #c6dfc9;
+    background: var(--ah-green-soft);
+    color: var(--ah-green);
+  }
+
+  .ah-desktop-account-btn:hover {
+    background: #d7ebd9;
+  }
+
+  .ah-mode-banner,
+  .ah-status-banner {
+    padding: 9px 32px;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .ah-content {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 32px 64px;
+    gap: 24px;
+  }
+
+  .ah-page-intro h1 {
+    font-size: 28px;
+  }
+
+  .ah-page-intro p {
+    font-size: 14px;
+  }
+
+  .ah-section-title {
+    font-size: 20px;
+  }
+
+  /* Home hero + search */
+  .ah-hero-wrapper {
+    gap: 18px;
+  }
+
+  .ah-home-search {
+    max-width: 680px;
+    padding: 14px 18px;
+    border: 1px solid var(--ah-border);
+  }
+
+  .ah-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) auto;
+    align-items: center;
+    gap: 32px;
+    padding: 36px 40px;
+    border-radius: 24px;
+  }
+
+  .ah-hero h1 {
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .ah-hero p {
+    font-size: 15.5px;
+    max-width: 560px;
+  }
+
+  .ah-hero__art {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .ah-hero__art-bubble {
+    width: 96px;
+    height: 96px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 12px 24px rgba(20, 41, 26, 0.1);
+    display: grid;
+    place-items: center;
+    font-size: 48px;
+    transform: rotate(-6deg);
+  }
+
+  .ah-hero__art-bubble--alt {
+    transform: rotate(6deg) translateY(14px);
+    background: #ffffff;
+  }
+
+  .ah-category-grid {
+    gap: 16px;
+  }
+
+  .ah-category-tile {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: 18px;
+  }
+
+  .ah-category-tile__emoji {
+    font-size: 28px;
+  }
+
+  .ah-category-tile__label {
+    font-size: 15px;
+  }
+
+  /* Vertical marketplace listing cards on desktop */
+  .ah-listings {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .ah-listing-card {
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 20px;
+  }
+
+  .ah-listing-card__main {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .ah-listing-card__main > .ah-listing-card__thumb {
+    width: 100%;
+    height: 170px;
+    border-radius: 0;
+    font-size: 58px;
+  }
+
+  .ah-listing-card__body {
+    padding: 14px 16px 16px;
+    gap: 6px;
+  }
+
+  .ah-listing-card__title {
+    font-size: 16px;
+  }
+
+  .ah-listing-card__meta {
+    font-size: 13px;
+  }
+
+  .ah-listing-card__price {
+    font-size: 19px;
+  }
+
+  .ah-save-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 2px 8px rgba(20, 41, 26, 0.12);
+  }
+
+  /* Categories directory */
+  .ah-category-dir-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+
+  /* Search results: sticky filter sidebar + results grid */
+  .ah-search-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .ah-search-sidebar {
+    position: sticky;
+    top: 86px;
+  }
+
+  .ah-search-filter-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .ah-search-layout .ah-listings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Listing details: 2-column split */
+  .ah-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .ah-detail-hero {
+    position: sticky;
+    top: 86px;
+    padding: 36px 28px;
+    min-height: 360px;
+    justify-content: center;
+  }
+
+  .ah-detail-hero__photo {
+    max-height: 380px;
+  }
+
+  .ah-detail-hero__emoji {
+    font-size: 92px;
+  }
+
+  /* Messages: classic split inbox */
+  .ah-messages-layout {
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .ah-chat-thread {
+    max-height: 440px;
+    min-height: 280px;
+  }
+
+  /* Checkout: form left + sticky summary right */
+  .ah-checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.8fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .ah-checkout-summary {
+    position: sticky;
+    top: 86px;
+  }
+
+  /* Profile & Seller dashboard */
+  .ah-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+
+  .ah-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* Keep Sell form comfortably centered while letting Checkout use full width */
+  .ah-form {
+    max-width: 960px;
+  }
+
+  .ah-form:has(.ah-checkout-layout) {
+    max-width: none;
+  }
+
+  /* Orders and My Listings keep horizontal cards nicely readable in 2 cols */
+  .ah-content > .ah-listings > .ah-card {
+    height: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Wide desktop (≥ 1180px) */
+@media (min-width: 1180px) {
+  .ah-listings {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ah-search-layout .ah-listings {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 480px) {
   .ah-viewport {
     padding: 0;
